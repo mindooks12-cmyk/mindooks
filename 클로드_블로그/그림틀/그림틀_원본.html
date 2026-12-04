@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+:root{
+  --ink:#1d2433;--sub:#5b6577;--line:#e3e7ee;--bg:#f6f8fb;
+  /* 분야 색: 증시 파랑 / 지원금 초록 / 대출 주황 / AI 보라 */
+  --stock:#2f5bea;--stock-soft:#eaf0ff;
+  --gov:#16a06a;--gov-soft:#e7f6ef;
+  --loan:#e8772e;--loan-soft:#fdf1e7;
+  --ai:#8a3ffc;--ai-soft:#f2eafe;
+  --main:var(--loan);--soft:var(--loan-soft);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:var(--ink);background:#fff;padding:20px;word-break:keep-all}
+.card{width:1080px;margin-bottom:40px;border-radius:0;overflow:hidden;position:relative}
+.stock{--main:var(--stock);--soft:var(--stock-soft)}
+.gov{--main:var(--gov);--soft:var(--gov-soft)}
+.loan{--main:var(--loan);--soft:var(--loan-soft)}
+.ai{--main:var(--ai);--soft:var(--ai-soft)}
+.tag{display:inline-block;background:var(--main);color:#fff;font-weight:700;font-size:24px;padding:8px 20px;border-radius:30px}
+.foot{font-size:20px;color:var(--sub);margin-top:26px}
+.ttl{font-size:44px;font-weight:700;line-height:1.3}
+.ttl small{display:block;font-size:24px;color:var(--sub);font-weight:400;margin-top:8px}
+
+/* 1. 대표 이미지 1200x675 */
+.cover{width:1200px;height:675px;background:var(--soft);padding:70px 80px}
+.cover .date{font-size:26px;color:var(--sub);margin-left:14px;vertical-align:middle}
+.cover h1{font-size:84px;line-height:1.18;margin-top:40px;letter-spacing:-2px}
+.cover h1 em{font-style:normal;color:var(--main)}
+.cover p{font-size:34px;color:var(--sub);margin-top:26px}
+.cover .bar{position:absolute;left:0;bottom:0;width:100%;height:18px;background:var(--main)}
+.cover .mark{position:absolute;right:70px;bottom:60px;font-size:170px;font-weight:700;color:var(--main);opacity:.14;line-height:1}
+.mini{display:flex;gap:16px;margin-top:20px}
+.mini div{width:262px;height:148px;padding:20px 22px;border-radius:12px;font-size:23px;font-weight:700;line-height:1.3;position:relative;overflow:hidden}
+.mini div span{display:block;font-size:17px;font-weight:400;margin-top:6px;opacity:.8}
+.mini div:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:8px;background:var(--main)}
+
+/* 2. 요약 카드 */
+.sum{padding:56px 60px;background:#fff;border:3px solid var(--main);border-radius:24px}
+.sum .head{display:flex;align-items:center;gap:16px}
+.sum .head b{font-size:34px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.num{background:var(--soft);border-radius:18px;padding:30px 26px}
+.num .k{font-size:24px;color:var(--sub)}
+.num .v{font-size:60px;font-weight:700;color:var(--main);margin-top:8px;letter-spacing:-1px}
+.num .v small{font-size:28px;margin-left:4px}
+.num .d{font-size:21px;color:var(--sub);margin-top:6px;line-height:1.4}
+
+/* 3. 비교표 */
+.cmp{padding:56px 60px;background:var(--bg)}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:30px;font-size:27px;background:#fff;border-radius:18px;overflow:hidden}
+th{background:var(--main);color:#fff;font-weight:700;padding:22px 20px;text-align:left}
+td{padding:22px 20px;border-top:1px solid var(--line)}
+td:first-child{font-weight:700}
+tr.hl td{background:var(--soft)}
+td b{color:var(--main)}
+
+/* 4. 계산 카드 */
+.calc{padding:56px 60px;background:#fff}
+.calc .cond{display:inline-block;margin-top:18px;font-size:24px;background:var(--bg);padding:10px 18px;border-radius:10px;color:var(--sub)}
+.bars{margin-top:40px;display:flex;flex-direction:column;gap:26px}
+.row{display:grid;grid-template-columns:140px 1fr;align-items:center;gap:20px}
+.row .lb{font-size:30px;font-weight:700;text-align:right}
+.row .track{background:var(--bg);border-radius:12px;height:76px;position:relative}
+.row .fill{height:100%;border-radius:12px;background:var(--main);display:flex;align-items:center;justify-content:flex-end;padding-right:22px;color:#fff;font-size:30px;font-weight:700}
+.row .fill.lt{background:#f2b48a}
+.row .fill.md{background:#ec9656}
+.row .extra{position:absolute;left:calc(100% + 0px);top:0}
+.calc .note{margin-top:34px;font-size:25px;line-height:1.55;background:var(--soft);border-radius:14px;padding:22px 26px}
+.calc .note b{color:var(--main)}
+
+/* 5. 순서 카드 */
+.steps{padding:56px 60px;background:var(--bg)}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:40px}
+.st{flex:1;background:#fff;border-radius:18px;padding:28px 12px;text-align:center;border:2px solid var(--line)}
+.st .n{width:62px;height:62px;border-radius:50%;background:var(--main);color:#fff;font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.st h4{font-size:27px;margin-top:16px;white-space:nowrap}
+.st p{font-size:21px;color:var(--sub);margin-top:10px;line-height:1.45}
+.arr{width:42px;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--main);font-weight:700}
+.warn{margin-top:30px;background:#fff3f3;border-left:8px solid #d64545;border-radius:10px;padding:20px 24px;font-size:24px;line-height:1.5}
+.warn b{color:#d64545}
+
+/* 6. 달력 카드 */
+.cal{padding:56px 60px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px}
+.dh{text-align:center;font-size:22px;color:var(--sub);font-weight:700;padding-bottom:4px}
+.day{min-height:126px;border-radius:12px;background:var(--bg);padding:12px 12px;font-size:19px;line-height:1.3}
+.day .dn{font-size:22px;font-weight:700;color:var(--sub)}
+.day.ev{background:var(--soft);border:2px solid var(--main)}
+.day.ev .dn{color:var(--main)}
+.day .e{display:block;margin-top:6px;font-weight:700}
+.day.off{background:#fafbfc;color:#b7bdc8}
+.day.hot{background:var(--main);color:#fff;border:none}
+.day.hot .dn{color:#fff}
+
+/* 7. 체크리스트 */
+.chk{padding:56px 60px;background:var(--soft)}
+.items{margin-top:30px;display:flex;flex-direction:column;gap:16px}
+.it{background:#fff;border-radius:16px;padding:22px 26px;display:flex;gap:20px;align-items:center;font-size:28px;line-height:1.4}
+.it .bx{flex:none;width:46px;height:46px;border-radius:10px;background:var(--main);color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.it b{color:var(--main)}
+.chk .src{margin-top:26px;font-size:21px;color:var(--sub)}
+</style></head><body>
+
+<!-- 1. 대표 이미지 -->
+<div class="card cover loan" id="t1">
+  <span class="tag">대출</span><span class="date">2026년 12월 기준</span>
+  <h1>신생아 특례대출<br>맞벌이 소득 기준,<br><em>1.3억이 아니라 2억</em></h1>
+  <p>주택도시기금 공식 기준으로 확인했습니다</p>
+  <div class="mark">2억</div>
+  <div class="bar"></div>
+</div>
+
+<!-- 1-1. 대표 이미지 분야별 색 -->
+<div class="card" id="t1b" style="padding:30px;background:#fff">
+  <div class="ttl" style="font-size:34px">대표 이미지 분야별 색<small>같은 틀에 색만 바꿔 씁니다</small></div>
+  <div class="mini">
+    <div class="stock" style="background:var(--stock-soft)">다음주 증시 일정<span>증시 · 파랑</span></div>
+    <div class="gov" style="background:var(--gov-soft)">청년미래적금 2차<span>지원금 · 초록</span></div>
+    <div class="loan" style="background:var(--loan-soft)">버팀목 전세대출<span>대출 · 주황</span></div>
+    <div class="ai" style="background:var(--ai-soft)">챗GPT 무료 유료<span>AI · 보라</span></div>
+  </div>
+</div>
+
+<!-- 2. 요약 카드 -->
+<div class="card sum loan" id="t2">
+  <div class="head"><span class="tag">핵심 요약</span><b>신생아 특례 디딤돌대출</b></div>
+  <div class="nums">
+    <div class="num"><div class="k">소득 기준</div><div class="v">2<small>억</small></div><div class="d">맞벌이 합산 기준<br>각자 1.3억 · 외벌이 1.3억</div></div>
+    <div class="num"><div class="k">대출 한도</div><div class="v">4<small>억</small></div><div class="d">LTV 70% · DTI 60% 이내<br>집값 9억 · 85㎡ 이하</div></div>
+    <div class="num"><div class="k">금리</div><div class="v">1.8~4.5<small>%</small></div><div class="d">소득·기간별 차등<br>우대는 최대 0.5%p</div></div>
+  </div>
+  <div class="foot">※ 주택도시기금 2026년 12월 4일 확인 기준 · 출산 요건: 대출접수일 기준 2년 내 출산</div>
+</div>
+
+<!-- 3. 비교표 -->
+<div class="card cmp loan" id="t3">
+  <div class="ttl">버팀목 전세대출, 내 유형부터 찾으세요<small>부부합산 연소득 기준 · 한도는 보증금의 80% 이내</small></div>
+  <table>
+    <tr><th>유형</th><th>소득 상한</th><th>최대 한도</th><th>금리 (연)</th></tr>
+    <tr><td>일반</td><td>5천만원</td><td>수도권 1.2억<br>그 외 0.8억</td><td>2.5~3.5%</td></tr>
+    <tr><td>청년전용<br><span style="font-weight:400;font-size:22px;color:var(--sub)">만 19~34세</span></td><td>5천만원</td><td>1.5억</td><td>2.2~3.3%</td></tr>
+    <tr><td>신혼부부<br><span style="font-weight:400;font-size:22px;color:var(--sub)">혼인 7년 이내</span></td><td>7.5천만원</td><td>수도권 2.5억<br>그 외 1.6억</td><td>1.9~3.3%</td></tr>
+    <tr class="hl"><td>신생아 특례<br><span style="font-weight:400;font-size:22px;color:var(--sub)">2년 내 출산</span></td><td>1.3억<br><b>맞벌이 2억</b></td><td><b>2.4억</b></td><td>1.3~4.3%</td></tr>
+  </table>
+  <div class="foot">※ 주택도시기금 각 상품 페이지 2026년 12월 4일 확인 · 순자산 기준은 상품별로 다름</div>
+</div>
+
+<!-- 4. 계산 카드 -->
+<div class="card calc loan" id="t4">
+  <div class="ttl">3억 빌리면 한 달에 얼마?<small>금리만 바꿔서 계산해 봤습니다</small></div>
+  <span class="cond">30년 · 원리금균등 · 거치 없음 · 예시 계산</span>
+  <div class="bars">
+    <div class="row"><div class="lb">연 2%</div><div class="track"><div class="fill lt" style="width:77%">월 110.9만원</div></div></div>
+    <div class="row"><div class="lb">연 3%</div><div class="track"><div class="fill md" style="width:88%">월 126.5만원</div></div></div>
+    <div class="row"><div class="lb">연 4%</div><div class="track"><div class="fill" style="width:100%">월 143.2만원</div></div></div>
+  </div>
+  <div class="note">금리 2% → 4%면 한 달에 <b>32.3만원</b>, 30년 이자로는 <b>약 1억 1,600만원</b> 더 냅니다.</div>
+</div>
+
+<!-- 5. 순서 카드 -->
+<div class="card steps loan" id="t5">
+  <div class="ttl">신생아 특례대출 신청 순서<small>구입자금(디딤돌) 기준</small></div>
+  <div class="flow">
+    <div class="st"><div class="n">1</div><h4>자격 확인</h4><p>출산 2년 이내<br>소득·순자산</p></div>
+    <div class="arr">›</div>
+    <div class="st"><div class="n">2</div><h4>집 계약</h4><p>9억·85㎡ 이하<br>주택</p></div>
+    <div class="arr">›</div>
+    <div class="st"><div class="n">3</div><h4>대출 신청</h4><p>기금 누리집<br>또는 수탁은행</p></div>
+    <div class="arr">›</div>
+    <div class="st"><div class="n">4</div><h4>서류 심사</h4><p>소득·자산<br>증빙 제출</p></div>
+    <div class="arr">›</div>
+    <div class="st"><div class="n">5</div><h4>대출 실행</h4><p>잔금일에<br>지급</p></div>
+  </div>
+  <div class="warn"><b>주의</b> 출산 요건은 <b>대출접수일 기준</b>입니다. 아이가 두 돌이 되기 전에 접수해야 하고, 신청은 소유권이전등기 전이 원칙입니다.</div>
+</div>
+
+<!-- 6. 달력 카드 -->
+<div class="card cal stock" id="t6">
+  <div class="ttl">12월, 돈 관련 마감일<small>증시 · 세금 · 연말정산</small></div>
+  <div class="grid">
+    <div class="dh">월</div><div class="dh">화</div><div class="dh">수</div><div class="dh">목</div><div class="dh">금</div>
+    <div class="day off"><span class="dn">7</span></div>
+    <div class="day off"><span class="dn">8</span></div>
+    <div class="day off"><span class="dn">9</span></div>
+    <div class="day hot"><span class="dn">10</span><span class="e">FOMC·CPI<br>동시만기</span></div>
+    <div class="day off"><span class="dn">11</span></div>
+    <div class="day off"><span class="dn">14</span></div>
+    <div class="day ev"><span class="dn">15</span><span class="e">종부세<br>납부 마감</span></div>
+    <div class="day off"><span class="dn">16</span></div>
+    <div class="day off"><span class="dn">17</span></div>
+    <div class="day off"><span class="dn">18</span></div>
+    <div class="day off"><span class="dn">21</span></div>
+    <div class="day off"><span class="dn">22</span></div>
+    <div class="day off"><span class="dn">23</span></div>
+    <div class="day off"><span class="dn">24</span></div>
+    <div class="day off"><span class="dn">25</span><span class="e" style="font-weight:400">성탄절 휴장</span></div>
+    <div class="day ev"><span class="dn">28</span><span class="e">배당 마지막<br>매수일</span></div>
+    <div class="day off"><span class="dn">29</span><span class="e" style="font-weight:400">배당락일</span></div>
+    <div class="day ev"><span class="dn">30</span><span class="e">폐장 ·<br>미국주식 양도세</span></div>
+    <div class="day ev"><span class="dn">31</span><span class="e">연금저축·IRP<br>납입 마감</span></div>
+    <div class="day off"><span class="dn">1/1</span><span class="e" style="font-weight:400">신정</span></div>
+  </div>
+  <div class="foot">※ 한국시간 기준 · 발행 전 각 기관 공지로 다시 확인</div>
+</div>
+
+<!-- 7. 체크리스트 -->
+<div class="card chk loan" id="t7">
+  <div class="ttl">신청 전, 이것만 확인하세요<small>신생아 특례 디딤돌대출</small></div>
+  <div class="items">
+    <div class="it"><div class="bx">✓</div><div>아이가 <b>대출접수일 기준 2년 안에</b> 태어났나요?</div></div>
+    <div class="it"><div class="bx">✓</div><div>맞벌이라면 <b>각자 1.3억 이하, 합산 2억 이하</b>인가요?</div></div>
+    <div class="it"><div class="bx">✓</div><div>부부 순자산이 <b>5.11억 이하</b>인가요?</div></div>
+    <div class="it"><div class="bx">✓</div><div>집이 <b>평가액 9억 이하, 전용 85㎡ 이하</b>인가요?</div></div>
+    <div class="it"><div class="bx">✓</div><div>우대금리는 다 받아도 <b>최대 0.5%p</b>까지만 내려갑니다</div></div>
+  </div>
+  <div class="src">출처: 주택도시기금 신생아 특례 디딤돌대출 안내 (2026년 12월 4일 확인)</div>
+</div>
+
+</body></html>
