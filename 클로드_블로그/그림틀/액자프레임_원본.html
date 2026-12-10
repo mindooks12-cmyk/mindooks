@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<!--
+  액자 프레임 그림틀 (2026-12-10)
+  참고: 머니레벨업 블로그의 "두꺼운 테두리 액자 + 안쪽 흰 카드 + 금액 색 강조" 방식 (벤치마크/머니레벨업_블로그분석.md)
+  쓰는 법: 글자·숫자만 바꾸고, 분야 색은 .card 옆 클래스(stock/gov/loan/ai)로 바꿔요.
+  금액 색 규칙: 빨강 = 늘어남·핵심 금액 / 파랑 = 줄어듦 / 검정 굵게 = 그대로
+-->
+<style>
+:root{
+  --ink:#1d2433;--sub:#6b7484;--line:#d9dde4;--paper:#f4f2ed;
+  --up:#e03131;--down:#2f5bea;
+  --stock:#2f5bea;--stock-soft:#eaf0ff;
+  --gov:#16a06a;--gov-soft:#e7f6ef;
+  --loan:#e8772e;--loan-soft:#fdf1e7;
+  --ai:#8a3ffc;--ai-soft:#f2eafe;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:var(--ink);background:#fff;padding:20px;word-break:keep-all}
+.stock{--main:var(--stock);--soft:var(--stock-soft)}
+.gov{--main:var(--gov);--soft:var(--gov-soft)}
+.loan{--main:var(--loan);--soft:var(--loan-soft)}
+.ai{--main:var(--ai);--soft:var(--ai-soft)}
+
+/* 공통 액자 */
+.card{width:1080px;padding:26px 26px 40px;margin-bottom:40px;background:#fff}
+.frame{background:var(--paper);border:7px solid var(--ink);border-radius:34px;padding:52px 50px 36px;box-shadow:10px 10px 0 #cfd4dc}
+.frame h2{font-size:50px;font-weight:700;text-align:center;letter-spacing:-1px;line-height:1.3}
+.frame .sub{font-size:24px;color:var(--sub);text-align:center;margin-top:10px}
+.frame .src{font-size:22px;color:#9aa1ad;text-align:center;margin-top:30px}
+.panel{background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(29,36,51,.10)}
+.up{color:var(--up)}.down{color:var(--down)}.same{color:var(--ink)}
+.dash{border-top:3px dashed var(--line);margin:18px 0}
+
+/* F1 비교 카드 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:38px}
+.vs .panel{padding:30px 34px}
+.vs h3{font-size:34px;text-align:center;color:#8a909b}
+.vs .new h3{color:var(--main)}
+.vs .ln{display:flex;justify-content:space-between;font-size:29px;margin:12px 0}
+.vs .tot{display:flex;justify-content:space-between;align-items:baseline;font-size:34px;font-weight:700}
+.vs .tot b{font-size:44px}
+.diff{margin:30px auto 0;width:max-content;background:#fff;border:3px solid var(--down);color:var(--down);font-size:32px;font-weight:700;padding:12px 30px;border-radius:40px}
+
+/* F2 흐름 카드 */
+.flowrow{margin-top:34px}
+.flowrow .lb{font-size:30px;font-weight:700;color:var(--main);margin-bottom:14px}
+.flowrow .lb.old{color:#8a909b}
+.fl{display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr;align-items:center}
+.fl .panel{padding:22px 10px;text-align:center}
+.ic{width:76px;height:76px;border-radius:50%;background:var(--soft);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:var(--main)}
+.fl .k{font-size:23px;color:var(--sub);margin-top:10px}
+.fl .v{font-size:36px;font-weight:700;margin-top:4px}
+.fl .ar{text-align:center;font-size:30px;color:#b3b9c3}
+.say{margin-top:34px;background:#fff;border-left:10px solid var(--main);border-radius:12px;padding:22px 28px;font-size:29px;line-height:1.5}
+.say b{color:var(--main)}
+
+/* F3 금액 표 (색 구분) */
+.legend{display:flex;justify-content:center;gap:28px;margin-top:20px;font-size:23px;color:var(--sub)}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:30px;font-size:29px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(29,36,51,.10)}
+th{background:var(--ink);color:#fff;padding:22px 20px;text-align:center;font-weight:700}
+th:first-child{text-align:left}
+td{padding:24px 20px;border-top:1px solid #eceef2;text-align:center}
+td:first-child{text-align:left;font-weight:700}
+td.chg{font-weight:700}
+.pill{display:inline-block;padding:6px 18px;border-radius:30px;font-size:27px;font-weight:700}
+.pill.up{background:#fdecec}.pill.down{background:#eaf0ff}.pill.same{background:#eef0f3}
+tr.key td{background:var(--soft)}
+
+/* F4 인용 카드 */
+.quote .panel{padding:34px 40px;margin-top:34px}
+.q{display:grid;grid-template-columns:60px 1fr;gap:6px;margin:14px 0 26px}
+.q .mk{font-size:80px;line-height:.9;color:var(--up);font-family:serif;font-weight:700}
+.q p{font-size:33px;font-weight:700;line-height:1.45}
+.q span{display:block;font-size:23px;color:var(--sub);font-weight:400;margin-top:8px}
+.term{border-top:2px solid #eceef2;padding-top:18px;font-size:23px;color:var(--sub)}
+.term b{color:var(--main)}
+
+/* F5 외신 카드 */
+.orig{margin-top:34px;padding:30px 36px;border-left:8px solid var(--ink);font-family:serif;font-style:italic;font-size:31px;line-height:1.5}
+.orig span{display:block;font-family:"Noto Sans CJK KR",sans-serif;font-style:normal;font-size:22px;color:var(--sub);margin-top:10px}
+.tr{margin-top:22px;background:var(--soft);border-radius:16px;padding:26px 34px}
+.tr .k{font-size:23px;font-weight:700;color:var(--main)}
+.tr p{font-size:32px;font-weight:700;line-height:1.5;margin-top:6px}
+.tr p b{color:var(--up)}
+.pos{margin-top:22px;font-size:25px;color:var(--sub)}
+
+/* F6 번호 목록 카드 */
+.list .panel{margin-top:34px;padding:34px 44px}
+.list h3{font-size:34px;text-align:center;padding-bottom:20px;border-bottom:4px solid var(--ink)}
+.it{margin-top:26px}
+.it h4{font-size:32px;display:inline;background:linear-gradient(transparent 58%,#ffe08a 58%)}
+.it h4 em{font-style:normal;color:var(--main);margin-right:8px}
+.it p{font-size:25px;color:var(--sub);margin:8px 0 0 50px}
+
+/* F7 사진 대표 이미지: 인물·현장 사진 + 제목 */
+.photo{width:1200px}
+.photo .frame{padding:0;overflow:hidden}
+.ph{height:520px;background:repeating-linear-gradient(45deg,#d9dde4 0 18px,#e6e9ee 18px 36px);display:flex;align-items:center;justify-content:center;font-size:34px;color:#6b7484;position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .cr{position:absolute;right:18px;bottom:14px;background:rgba(0,0,0,.55);color:#fff;font-size:20px;padding:6px 14px;border-radius:8px}
+.pt{padding:36px 50px 40px;background:#fff;border-top:7px solid var(--ink)}
+.pt .tag{display:inline-block;background:var(--main);color:#fff;font-weight:700;font-size:24px;padding:6px 18px;border-radius:30px}
+.pt h1{font-size:58px;line-height:1.25;margin-top:16px;letter-spacing:-1.5px}
+.pt h1 em{font-style:normal;color:var(--up)}
+</style></head><body>
+
+<!-- F1 비교 카드: 지금 vs 바뀐 뒤 -->
+<div class="card gov" id="f1"><div class="frame">
+  <h2>같은 최저임금이면, 한 달에</h2>
+  <div class="vs">
+    <div class="panel">
+      <h3>지금 (주 7일)</h3><div class="dash"></div>
+      <div class="ln"><span>하루</span><span>6만6,048원</span></div>
+      <div class="ln"><span>× 한 달</span><span>30일</span></div><div class="dash"></div>
+      <div class="tot"><span>한 달</span><b class="same">약 198만원</b></div>
+    </div>
+    <div class="panel new">
+      <h3>개편 (주 6일)</h3><div class="dash"></div>
+      <div class="ln"><span>하루</span><span>6만6,048원</span></div>
+      <div class="ln"><span>× 한 달</span><span>약 25.7일</span></div><div class="dash"></div>
+      <div class="tot"><span>한 달</span><b class="down">약 170만원</b></div>
+    </div>
+  </div>
+  <div class="diff">한 달 −28만원</div>
+  <div class="src">2026년 하한액 기준 · 한 달 30일로 단순 계산 · 예시</div>
+</div></div>
+
+<!-- F2 흐름 카드: 하루 → 기간 → 총액 -->
+<div class="card gov" id="f2"><div class="frame">
+  <h2>150일 받으면, 총액은</h2>
+  <div class="sub">2026년 하한액으로 같게 놓고 계산</div>
+  <div class="flowrow">
+    <div class="lb old">지금 (주 7일)</div>
+    <div class="fl">
+      <div class="panel"><div class="ic">₩</div><div class="k">하루 금액</div><div class="v">6만6,048원</div></div>
+      <div class="ar">▶</div>
+      <div class="panel"><div class="ic">일</div><div class="k">받는 기간</div><div class="v">약 5개월</div></div>
+      <div class="ar">▶</div>
+      <div class="panel"><div class="ic">합</div><div class="k">150일 총액</div><div class="v same">약 991만원</div></div>
+    </div>
+  </div>
+  <div class="flowrow">
+    <div class="lb">개편 (주 6일)</div>
+    <div class="fl">
+      <div class="panel"><div class="ic">₩</div><div class="k">하루 금액</div><div class="v">6만6,048원</div></div>
+      <div class="ar">▶</div>
+      <div class="panel"><div class="ic">일</div><div class="k">받는 기간</div><div class="v up">약 5.8개월</div></div>
+      <div class="ar">▶</div>
+      <div class="panel"><div class="ic">합</div><div class="k">150일 총액</div><div class="v same">약 991만원</div></div>
+    </div>
+  </div>
+  <div class="say">한 달 금액은 줄지만 <b>받는 기간이 늘어서 총액은 그대로</b>예요.</div>
+  <div class="src">150일 = 지급일수 · 주 6일이면 25주(175일) · 예시</div>
+</div></div>
+
+<!-- F3 금액 표: 색으로 늘어남·줄어듦 구분 -->
+<div class="card gov" id="f3"><div class="frame">
+  <h2>2027년 실업급여, 숫자로 한눈에</h2>
+  <div class="legend"><span><i style="background:var(--up)"></i>늘어남</span><span><i style="background:var(--down)"></i>줄어듦</span><span><i style="background:var(--ink)"></i>그대로</span></div>
+  <table>
+    <tr><th>항목</th><th>지금</th><th>2027년</th><th>변화</th></tr>
+    <tr><td>하루 하한액</td><td>6만6,048원</td><td>6만8,480원</td><td><span class="pill up up">+2,432원</span></td></tr>
+    <tr class="key"><td>한 달 (하한)</td><td>약 198만원</td><td>약 176만원</td><td><span class="pill down down">−22만원</span></td></tr>
+    <tr><td>150일 총액</td><td>약 991만원</td><td>약 1,027만원</td><td><span class="pill up up">+36만원</span></td></tr>
+    <tr><td>지급 일수</td><td>150일</td><td>150일</td><td><span class="pill same same">그대로</span></td></tr>
+  </table>
+  <div class="src">하한액 = 최저임금 × 80% × 8시간 · 2027년 최저임금 1만700원 반영 · 예시, 발행 전 공식 확인</div>
+</div></div>
+
+<!-- F4 인용 카드 -->
+<div class="card stock quote" id="f4"><div class="frame">
+  <h2>누가, 어디서 한 말</h2>
+  <div class="sub">이름 · 직함 · 날짜 자리</div>
+  <div class="panel">
+    <div class="q"><div class="mk">“</div><p>여기에 발언 원문을 그대로 넣어요. 두 줄 안쪽이 보기 좋아요.<span>— 12월 ○일 기자간담회</span></p></div>
+    <div class="q"><div class="mk">“</div><p>두 번째 발언은 비교되는 말이나 예전 발언으로.<span>— 출처 한 줄</span></p></div>
+    <div class="term"><b>용어</b> · 어려운 말 하나를 한 줄로 풀어요</div>
+  </div>
+  <div class="src">실제 발언만, 출처 링크와 함께</div>
+</div></div>
+
+<!-- F5 외신 카드 -->
+<div class="card stock" id="f5"><div class="frame">
+  <h2>외신이 전한 한 줄</h2>
+  <div class="sub">매체 · 날짜 보도</div>
+  <div class="panel orig">"Paste the original English sentence here, exactly as reported."<span>— 매체 이름</span></div>
+  <div class="tr"><div class="k">번역</div><p>"번역 문장을 넣고, 금액은 <b>원화(약 ○조원)</b>로 바꿔 적어요."</p></div>
+  <div class="pos">· 회사 입장: "회사가 밝힌 입장 한 줄"</div>
+  <div class="src">환율 기준일 함께 표시 (예: 12월 ○일 1달러 = ○○○원)</div>
+</div></div>
+
+<!-- F6 번호 목록 카드 -->
+<div class="card gov list" id="f6"><div class="frame">
+  <h2>실업급여 신청 전 확인할 것</h2>
+  <div class="panel">
+    <h3>4가지만 보면 돼요</h3>
+    <div class="it"><h4><em>①</em>퇴사 사유</h4><p>권고사직·계약 만료 등 비자발적 퇴사가 원칙</p></div>
+    <div class="it"><h4><em>②</em>고용보험 180일</h4><p>퇴사 전 18개월 중 보험 가입 일수 180일 이상</p></div>
+    <div class="it"><h4><em>③</em>구직 등록</h4><p>고용24에서 구직 신청 먼저</p></div>
+    <div class="it"><h4><em>④</em>수급자격 신청</h4><p>온라인 교육 들은 뒤 고용센터 방문</p></div>
+  </div>
+  <div class="src">고용노동부 안내 기준 · 예시, 발행 전 공식 확인</div>
+</div></div>
+
+
+<!-- F7 사진 대표 이미지: <img src="사진파일"> 을 .ph 안에 넣고, 출처를 .cr 에 적어요 -->
+<div class="card stock photo" id="f7"><div class="frame">
+  <div class="ph">사진 자리 (1200×520)<span class="cr">사진: 출처 · 날짜</span></div>
+  <div class="pt"><span class="tag">증시 · 12월 8일</span>
+    <h1>SK하이닉스 주가 급락에도<br>목표가 <em>292만원</em>인 이유</h1></div>
+</div></div>
+</body></html>
